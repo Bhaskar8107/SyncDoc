@@ -18,13 +18,8 @@ const documentSchema = new mongoose.Schema({
   yjsSnapshot: { type: Buffer }
 }, { timestamps: true });
 
-documentSchema.pre('save', function(next) {
-  try {
-    validateAst(this.root);
-    next();
-  } catch (err) {
-    next(err);
-  }
+documentSchema.pre('save', async function() {
+  validateAst(this.root);
 });
 
 module.exports = mongoose.model('Document', documentSchema);
