@@ -3,6 +3,17 @@ const router = express.Router();
 const Document = require('../models/DocumentNode');
 const { validateAst, generateId } = require('../validators/ast');
 
+// GET /api/documents - list all documents
+router.get('/', async (req, res) => {
+  try {
+    const docs = await Document.find({}, 'title createdAt updatedAt').sort({ updatedAt: -1 });
+    res.json(docs);
+  } catch (err) {
+    res.status(400).json({ error: err.message });
+  }
+});
+
+// POST /api/documents - create a new document
 router.post('/', async (req, res) => {
   try {
     const { title, root } = req.body;
@@ -22,6 +33,7 @@ router.post('/', async (req, res) => {
   }
 });
 
+// GET /api/documents/:id - get one document
 router.get('/:id', async (req, res) => {
   try {
     const doc = await Document.findById(req.params.id);
@@ -32,6 +44,7 @@ router.get('/:id', async (req, res) => {
   }
 });
 
+// PUT /api/documents/:id - update AST tree
 router.put('/:id', async (req, res) => {
   try {
     const { root } = req.body;
