@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react';
+import BlockEditor from './BlockEditor';
 
 function App() {
   const [docs, setDocs] = useState([]);
   const [title, setTitle] = useState('');
+  const [selectedDocId, setSelectedDocId] = useState(null);
 
   const loadDocs = async () => {
     const res = await fetch('/api/documents');
@@ -26,6 +28,15 @@ function App() {
     }
   };
 
+  if (selectedDocId) {
+    return (
+      <BlockEditor
+        docId={selectedDocId}
+        onBack={() => setSelectedDocId(null)}
+      />
+    );
+  }
+
   return (
     <div style={{ maxWidth: 700, margin: '40px auto', fontFamily: 'sans-serif' }}>
       <h1>SyncDoc</h1>
@@ -40,9 +51,19 @@ function App() {
           Create Document
         </button>
       </div>
-      <ul>
+      <ul style={{ listStyle: 'none', padding: 0 }}>
         {docs.map((d) => (
-          <li key={d._id} style={{ marginBottom: 8 }}>
+          <li
+            key={d._id}
+            style={{
+              marginBottom: 10,
+              padding: 10,
+              border: '1px solid #ddd',
+              borderRadius: 6,
+              cursor: 'pointer'
+            }}
+            onClick={() => setSelectedDocId(d._id)}
+          >
             <strong>{d.title}</strong> — <code>{d._id}</code>
           </li>
         ))}

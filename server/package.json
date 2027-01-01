@@ -11,6 +11,7 @@
   "license": "ISC",
   "type": "commonjs",
   "dependencies": {
+    "@y/websocket-server": "^0.1.5",
     "dompurify": "^3.5.2",
     "dotenv": "^18.0.10",
     "express": "^5.3.0",
